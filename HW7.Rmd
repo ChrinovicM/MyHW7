@@ -1,0 +1,47 @@
+---
+title: "HW7"
+author: "Chrinovic Mukulu"
+date: "2025-10-28"
+output:
+  pdf_document: default
+  word_document: default
+  html_document:
+    df_print: paged
+---
+
+```{r}
+#Question 1
+
+library(readr)
+hid <- read_csv("ss06hid.csv")
+names("hid")
+names(hid$VAL)
+million_homes <- sum(hid$VAL == 24, na.rm = TRUE)
+million_homes
+```
+```{r}
+#Question 2
+
+library(readxl)
+dat <- read_excel("DATA.gov_NGAP.xlsx", range = "G18:O23")
+View(dat)
+
+result <- read_excel("DATA.gov_NGAP.xlsx", range = "G18:O23")
+result
+result <- sum(dat$Zip * dat$Ext, na.rm = TRUE)
+
+```
+
+```{r}
+#Question 3
+
+library("XML")
+
+doc <- xmlTreeParse("getdata_data_restaurants.xml", useInternal = TRUE)
+root <- xmlRoot(doc)
+zips <- xpathApply(root, "//zipcode", xmlValue)
+sum(zips == 21231)
+
+```
+
+

@@ -1,0 +1,18 @@
+---
+title: "HW 7 Q1"
+author: "Chrinovic Mukulu"
+date: "2025-10-28"
+output: pdf_document
+---
+
+```{r}
+#Question 1
+
+library(readr)
+hid <- read_csv("ss06hid.csv")
+names("hid")
+names(hid$VAL)
+million_homes <- sum(hid$VAL == 24, na.rm = TRUE)
+million_homes
+```
+
